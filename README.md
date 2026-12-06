@@ -65,3 +65,11 @@ bundle exec rubocop
 ## License
 
 Copyright (c) 2026 Život s Béďou, z.s., released under the BSD 3-Clause License.
+
+### Push tracking
+
+Configure `webhook_signing_key` with the signing key supplied by Packeta and
+`on_custody` with a callable that accepts the packet ID as a string. Request
+activation of `/packeta/tracking/webhook` under the mounted Solidus engine.
+The signed webhook calls the host on physical acceptance or a later outbound
+scan. Packeta can repeat events, so the callback must be idempotent.
