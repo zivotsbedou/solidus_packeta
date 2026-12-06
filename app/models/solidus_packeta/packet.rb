@@ -28,6 +28,12 @@ module SolidusPacketa
         request("cancelPacket", packetId: shipment.tracking)
       end
 
+      def accepted?(tracking)
+        request("packetTracking", packetId: tracking).xpath("record/statusCode").any? do |code|
+          TrackingEvent.new(status_id: code.text).in_custody?
+        end
+      end
+
       def label_pdf(shipment)
         raise Error, I18n.t("solidus_packeta.no_packet") if shipment.tracking.blank?
 

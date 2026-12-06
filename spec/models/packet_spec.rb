@@ -44,6 +44,13 @@ RSpec.describe SolidusPacketa::Packet do
     expect(shipment.reload.tracking).to be_nil
   end
 
+  it "recognizes a physical scan in the tracking history" do
+    stub_packeta("<status>ok</status><result><record><statusCode>1</statusCode></record></result>")
+    expect(described_class.accepted?("1234")).to be(false)
+    stub_packeta("<status>ok</status><result><record><statusCode>2</statusCode></record></result>")
+    expect(described_class.accepted?("1234")).to be(true)
+  end
+
   it "decodes the label PDF" do
     shipment.update_columns(tracking: "1234567890")
     stub_packeta("<status>ok</status><result>#{Base64.strict_encode64("%PDF-1.7")}</result>")
