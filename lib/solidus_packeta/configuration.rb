@@ -8,6 +8,9 @@ module SolidusPacketa
     # Sender label (the API's "eshop"); needed when the Packeta account has more than one sender.
     attr_accessor :sender
 
+    # Push tracking signing key and host callback for a confirmed packet ID.
+    attr_accessor :webhook_signing_key, :on_custody
+
     # Shipping method carrier that delivers to Packeta points.
     attr_accessor :carrier
 
